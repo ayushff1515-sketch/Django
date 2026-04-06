@@ -1,0 +1,49 @@
+{% load blog_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <title>Document</title>
+</head>
+<body>
+<h3>{{ post.title }}
+
+</h3>
+<p>{{ post.content|markdown }}</p>
+By {{ post.author }} | {{ post.created_at }} | {{ post.updated_at }}
+<hr>
+<p>
+    <a href="{% url 'post_share' post.id %}">Share this post by email</a>
+</p>
+
+<p>
+    <a href="{% url 'post_comment' post.id %}"><button type="submit">Add Comment</button></a>
+</p>
+
+<p>
+    <a href="{% url 'delete_post' post.id %}"><button type="submit">Delete Post</button></a>
+</p>
+<h3> Similar Posts </h3>
+{% for post in similar_posts %}
+    <p>
+        <a href="{{post.get_absolute_url}}">{{post.title}}</a>
+    </p>
+{% endfor %}
+
+<hr>
+<h2>Comments ({{comments.count}})</h2>
+{% if comments %}
+    {% for comment in comments %}
+        <div style="border: 1px solid #ddd; padding: 10px; margin: 10px 0; border-radius: 5px;">
+            <h6>{{forloop.counter}}</h6>
+            <h5>{{comment.name}}</h5>
+            <p>{{comment.body}}</p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No comments yet.</p>
+{% endif %}
+
+<a href="/home">Back to Home</a>
+</body>
+</html>

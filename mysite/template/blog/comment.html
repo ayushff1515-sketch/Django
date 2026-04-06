@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+</head>
+<body>
+    <h1>Add a Comment</h1>
+    {% if comment %}
+    <h2>Comment Added Successfully</h2>
+    {% else %}
+    <form method="post">
+        {{form.as_p}}
+        {% csrf_token %}
+        <input type = 'submit' value="Add Comment">
+    </form>
+    {% endif %}
+
+</body>
+</html>

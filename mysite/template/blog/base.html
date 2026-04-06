@@ -1,0 +1,56 @@
+{% load blog_tags %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Blog Site{% endblock %}</title>
+    <link href="{% static 'blog/pagination.css' %}" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <a href="{% url 'post_list' %}">My Blog</a>
+                </div>
+                <div class="nav-links">
+                    <a href="{% url 'post_list' %}">Home</a>
+                    <a href="{% url 'about' %}">About</a>
+                    {% if user.is_authenticated %}
+                        <span>Welcome, {{ user.username }}!</span>
+                        <a href="{% url 'admin:logout' %}">Logout</a>
+                    {% else %}
+                        <a href="{% url 'admin:login' %}">Login</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <h2>Total Posts in month 3: {% total_Posts 3%}</h2>
+    <hr>
+    <h2>Latest Posts</h2>
+    {% show_latest_posts 5 %}
+    <h2>Oldest Posts</h2>
+    {% show_oldest_posts 3 %}
+    <h2>Most Commented Posts</h2>
+    {% most_commented_posts 4 as most_commented %}
+    {% for post in most_commented %}
+        <a href="{{ post.get_absolute_url }}">{{ post.title }}</a> ({{ post.total_comments }} comments)<br>
+    {% endfor %}
+    <h2>Only Two Commented Posts</h2>
+    {% post_only_two_comments as two_commented %}
+    {% for post in two_commented %}
+        <a href="{{ post.get_absolute_url }}">{{ post.title }}</a> ({{ post.total_comments }} comments)<br>
+    {% endfor %}
+
+    <footer>
+        <p>&copy; 2026 My Blog. All rights reserved.</p>
+    </footer>
+</body>
+</html>

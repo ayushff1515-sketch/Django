@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Document</title>
+</head>
+<body>
+    <h1>Share '{{post.title}}' by email</h1>
+
+    {% if sent %}
+    <p>Email successfully sent</p>
+    {% else %}
+    <form method="post">
+        {{form.as_p}}
+        {% csrf_token %}
+        <input type = 'submit' value="send mail">
+    </form>
+    {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<h1>Article List</h1>
+
+{% if page_obj %}
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Publish Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for article in page_obj %}
+        <tr>
+            <td><a href="{% url 'articleapp:detail' article.slug %}">{{ article.title }}</a></td>
+            <td>{{ article.publish }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">No articles yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+{% endif %}
+
+<span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+{% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}">Next</a>
+{% endif %}
+{% else %}
+<p>No articles available.</p>
+{% endif %}

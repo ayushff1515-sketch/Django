@@ -1,0 +1,26 @@
+<h1>{{ article.title }}</h1>
+<p>{{ article.publish }}</p>
+{{ article.content|linebreaks }}
+
+<a href="{% url 'articleapp:share' article.slug %}">Share this article</a>
+
+{% if new_comment %}
+    <h3>Your comment has been posted.</h3>
+{% else %}
+    <h2>Leave a comment</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ comment_form.as_p }}
+        <button type="submit">Post comment</button>
+    </form>
+{% endif %}
+
+<h2>Comments</h2>
+{% for comment in comments %}
+    <div class="comment">
+        <p><strong>{{ comment.name }}</strong> {{ comment.created }}</p>
+        <p>{{ comment.body|linebreaks }}</p>
+    </div>
+{% empty %}
+    <p>No comments yet.</p>
+{% endfor %}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+</head>
+<body>
+    <h1>add a post</h1>
+    {% if created %}
+    <h2>post added successfully</h2>
+    {% else %}
+    <form method="post">
+        {{form.as_p}}
+        {% csrf_token %}
+        <input type = 'submit' value="Add Post">
+    </form>
+    <p>
+        <a href="{% url 'post_list' %}">Back to Posts</a>
+    </p>
+    {% endif %}
+</body>
+</html>

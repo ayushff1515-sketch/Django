@@ -1,0 +1,14 @@
+<div class="pagination">
+    {% if page.has_previous %}
+    <a href="?page={{all_post.previous_page_number}}">Previous</a>
+    {% endif %}
+
+    <span>
+        Page {% if page.has_previous %}{{page.previous_page_number}}{% else %}1{% endif %} of
+        {{page.paginator.num_pages}}
+    </span>
+
+    {% if page.has_next %}
+    <a href="?page={{page.next_page_number}}">Next</a>
+    {% endif %}
+</div>

@@ -1,0 +1,35 @@
+{% extends "blog/base.html"%}
+{% load blog_tags %}
+{% block title %}
+my blog site
+{% endblock %}
+
+{% block content %}
+<h2>All Blog Posts</h2>
+{% if tag %}
+    <h3>Posts tagged with "{{ tag.name }}"</h3>
+{% endif %}
+{% for post in posts %}
+<!--<p>Tags:{{post.tags.all|join:", "}}</p>-->
+
+<a href="{{ post.get_absolute_url }}">{{post.title}}</a>
+{% for tag in post.tags.all %}
+    <a href= {% url "post_list_by_tag" tag.slug %}>
+        {{ tag.name }}
+
+    </a>
+{% endfor %}
+<p>Tags:{{post.tags.all|join:", "}}</p><br>
+{{post.content|markdown|truncatewords:40}}
+<!-- <p>Tags:{{post.tags.all|join:", "}}</p> -->
+<p><a href="{{ post.get_absolute_url}}">read more-></a></p>
+By {{post.author}}
+
+<hr>
+
+{%endfor%}
+<p>
+    <a href="{% url 'add_post' %}">Add new Post</a>
+</p>
+{% include 'blog/pagination.html' with page=posts %}
+{% endblock %}
